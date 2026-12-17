@@ -80,7 +80,7 @@ dialog::backdrop{background:rgb(0 0 0/.4)}
 .wa[aria-disabled=true]{opacity:.4;pointer-events:none}
 .li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
 .li button{border:0;background:none;color:var(--mute);min-height:44px;padding:0 6px;text-decoration:underline}
-footer{text-align:center;color:var(--mute);font-size:12px;margin:56px 0 0}
+footer{text-align:center;color:var(--mute);font-size:14px;margin:56px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -92,7 +92,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin:56px 0 0}
 <div class="cat"><h2 class="ttl">Productos</h2><div class="filters" id="filters"></div></div>
 <ol class="how"><li><b>1</b>Tocá un producto para ver los detalles</li><li><b>2</b>Sumá con + lo que te interese</li><li><b>3</b>Al final me mandás todo por WhatsApp</li></ol>
 <div class="grid" id="grid"><p class="msg">Cargando…</p></div>
-<footer>Consultas por WhatsApp</footer>
+<footer><p style="margin:0 0 10px">¿Tenés alguna duda?</p><a class="wa" id="ask" href="#" target="_blank" rel="noopener">Escribime por WhatsApp</a></footer>
 </div>
 <div class="bar" id="bar"><div class="wrap"><p id="barTxt"></p><button class="btn" id="barBtn">Ver y consultar</button></div></div>
 <dialog id="dlg" aria-label="Detalle"></dialog>
@@ -188,6 +188,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  if(r1.error){$('grid').innerHTML='<p class="msg">No se pudieron cargar los productos. Probá recargar.</p>';return}
  P=r1.data;WA=(r2.data?.whatsapp||'').replace(/\D/g,'');
  cart=cart.filter(id=>P.some(x=>x.id===id&&x.estado==='Disponible'));save();
+ $('ask').href=wa('Hola, vi tu página de venta y tengo una consulta');
  drawHero();drawF();drawG();drawBar();
 })();
 }
